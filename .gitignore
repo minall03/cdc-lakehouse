@@ -1,0 +1,9 @@
+data/lake/
+__pycache__/
+.pytest_cache/
+*.pyc
+results/demo.log
+data/flights_source.csv
+__pycache__/
+*.pyc
+.pytest_cache/

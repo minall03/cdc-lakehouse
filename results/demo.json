@@ -1,0 +1,83 @@
+{
+ "flights": 336776,
+ "changes": 399785,
+ "delivered": 403695,
+ "duplicates": 3910,
+ "batches": [
+  {
+   "batch_id": "b0",
+   "version": 1,
+   "rows": 269420,
+   "seconds": 23.69
+  },
+  {
+   "batch_id": "b1",
+   "version": 2,
+   "rows": 284524,
+   "seconds": 5.54
+  },
+  {
+   "batch_id": "b2",
+   "version": 3,
+   "rows": 300335,
+   "seconds": 4.66
+  },
+  {
+   "batch_id": "b3",
+   "version": 4,
+   "rows": 316344,
+   "seconds": 4.05
+  },
+  {
+   "batch_id": "b4",
+   "version": 5,
+   "rows": 332527,
+   "seconds": 3.73
+  },
+  {
+   "batch_id": "b5",
+   "version": 6,
+   "rows": 348933,
+   "seconds": 3.58
+  },
+  {
+   "batch_id": "b6",
+   "version": 7,
+   "rows": 365487,
+   "seconds": 3.52
+  },
+  {
+   "batch_id": "b7",
+   "version": 8,
+   "rows": 382250,
+   "seconds": 3.79
+  },
+  {
+   "batch_id": "b8",
+   "version": 9,
+   "rows": 399199,
+   "seconds": 3.6
+  },
+  {
+   "batch_id": "b9",
+   "version": 10,
+   "rows": 399785,
+   "seconds": 2.62
+  }
+ ],
+ "final": {
+  "rows": 327077,
+  "expected": 327077,
+  "missing": 0,
+  "extra": 0,
+  "wrong_values": 0
+ },
+ "time_travel": {
+  "rows": 199893,
+  "expected": 199893,
+  "missing": 0,
+  "extra": 0,
+  "wrong_values": 0
+ },
+ "total_seconds": 81.4
+}
