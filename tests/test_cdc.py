@@ -1,12 +1,7 @@
 import pandas as pd, pytest
 from cdclake.source import load_flights, make_cdc, COLS
-from cdclake.table import Table, spark, CrashForTest
+from cdclake.table import Table, CrashForTest
 from cdclake.verify import diff_against_oracle
-
-
-@pytest.fixture(scope="session")
-def sp():
-    s = spark(2); yield s; s.stop()
 
 
 @pytest.fixture(scope="module")
