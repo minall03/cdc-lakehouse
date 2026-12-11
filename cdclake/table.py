@@ -6,11 +6,15 @@ History keeps one row per change: valid_from_lsn .. valid_to_lsn, so you can ask
 """
 import json, os, shutil, time
 from pathlib import Path
-from pyspark.sql import SparkSession, Window, functions as F
+import pandas as pd
+from pyspark.sql import SparkSession, Window, functions as F, types as T
 from .source import COLS
 
 
 class CrashForTest(RuntimeError): ...
+
+
+class SchemaChangeError(ValueError): ...
 
 
 def spark(parts=8):
@@ -41,14 +45,38 @@ class Table:
         if v == 0: return None
         return self.sp.read.parquet(str(self.root / f"v{v}"))
 
+    # ---- incoming events -------------------------------------------------------------------------------------
+    def _to_spark(self, pdf):
+        """Turn a pandas batch into Spark rows where every missing value is a real NULL."""
+        if len(pdf):                                                   # a column with no values at all has no type; leave it out
+            pdf = pdf.dropna(axis=1, how="all")
+        pdf = pdf.copy()
+        for c in pdf.columns:
+            if not pd.api.types.is_numeric_dtype(pdf[c]):              # otherwise a missing string arrives as the text "NaN"
+                pdf[c] = pdf[c].astype(object).where(pdf[c].notna(), None)
+        df = self.sp.createDataFrame(pdf)
+        for c, t in df.dtypes:
+            if t == "double":
+                df = df.withColumn(c, F.when(F.isnan(c), None).otherwise(F.col(c)))
+        return df.withColumn("lsn", F.col("lsn").cast("long"))
+
+    def _check_types(self, prev, new):
+        """New and missing columns are fine. A column changing type is not (int <-> float aside): Spark would silently rewrite history."""
+        old = {f.name: f.dataType for f in prev.schema.fields}
+        for f in new.schema.fields:
+            was = old.get(f.name)
+            if was is None or was == f.dataType: continue
+            if isinstance(was, T.NumericType) and isinstance(f.dataType, T.NumericType): continue
+            raise SchemaChangeError(f"column '{f.name}' changed from {was.simpleString()} to {f.dataType.simpleString()}")
+
     # ---- apply a batch ----------------------------------------------------------------------------------------
     def apply(self, batch_id, events_pdf, crash_before_commit=False):
         if batch_id in self.applied_batches():
             return dict(batch_id=batch_id, skipped=True)
         t0 = time.time(); sp = self.sp
-        new = (sp.createDataFrame(events_pdf).withColumn("lsn", F.col("lsn").cast("long"))
-                 .dropDuplicates(["key", "lsn"]))                      # duplicate delivery -> one event
+        new = self._to_spark(events_pdf).dropDuplicates(["key", "lsn"])   # duplicate delivery -> one event
         prev = self.history()
+        if prev is not None: self._check_types(prev, new)               # fail before anything is written
         if prev is None:
             allrows = new
         else:

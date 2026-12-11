@@ -3,11 +3,13 @@ import math
 from .source import COLS
 
 
+def missing_value(x):
+    return x is None or (isinstance(x, float) and math.isnan(x))
+
+
 def same(v, w):
-    if v is None or w is None: return v is None and w is None
-    try:
-        if math.isnan(float(v)) and math.isnan(float(w)): return True
-    except (TypeError, ValueError): pass
+    """v is what the lake holds, w is what the source says. The lake must use NULL for a missing value."""
+    if missing_value(w): return v is None
     return v == w
 
 

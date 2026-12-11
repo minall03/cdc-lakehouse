@@ -1,3 +1,4 @@
 pyspark==3.5.1
 pandas
 pytest
+setuptools; python_version >= "3.12"   # PySpark 3.5 still imports distutils
