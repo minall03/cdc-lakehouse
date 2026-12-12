@@ -1,0 +1,106 @@
+{
+ "changes": 10500000,
+ "chunk": 750000,
+ "chunks": 14,
+ "delivered": 10604476,
+ "history_rows": 10500000,
+ "load_seconds": 283.4,
+ "generate_and_load_seconds": 297.3,
+ "check": {
+  "expected_rows": 7282500,
+  "current_rows": 7282500,
+  "missing": 0,
+  "extra": 0
+ },
+ "batches": [
+  {
+   "batch_id": "c0",
+   "version": 1,
+   "rows": 746270,
+   "seconds": 13.87
+  },
+  {
+   "batch_id": "c1",
+   "version": 2,
+   "rows": 1496294,
+   "seconds": 13.96
+  },
+  {
+   "batch_id": "c2",
+   "version": 3,
+   "rows": 2246337,
+   "seconds": 13.26
+  },
+  {
+   "batch_id": "c3",
+   "version": 4,
+   "rows": 2996309,
+   "seconds": 14.66
+  },
+  {
+   "batch_id": "c4",
+   "version": 5,
+   "rows": 3746169,
+   "seconds": 15.93
+  },
+  {
+   "batch_id": "c5",
+   "version": 6,
+   "rows": 4496235,
+   "seconds": 17.79
+  },
+  {
+   "batch_id": "c6",
+   "version": 7,
+   "rows": 5246277,
+   "seconds": 18.68
+  },
+  {
+   "batch_id": "c7",
+   "version": 8,
+   "rows": 5996241,
+   "seconds": 20.42
+  },
+  {
+   "batch_id": "c8",
+   "version": 9,
+   "rows": 6746206,
+   "seconds": 21.94
+  },
+  {
+   "batch_id": "c9",
+   "version": 10,
+   "rows": 7496178,
+   "seconds": 22.77
+  },
+  {
+   "batch_id": "c10",
+   "version": 11,
+   "rows": 8246225,
+   "seconds": 24.19
+  },
+  {
+   "batch_id": "c11",
+   "version": 12,
+   "rows": 8996290,
+   "seconds": 25.11
+  },
+  {
+   "batch_id": "c12",
+   "version": 13,
+   "rows": 9746266,
+   "seconds": 27.39
+  },
+  {
+   "batch_id": "c13",
+   "version": 14,
+   "rows": 10500000,
+   "seconds": 28.77
+  }
+ ],
+ "peak_memory_mb": 3523,
+ "cpus": 2,
+ "spark_master": "local[2]",
+ "driver_memory": "2g",
+ "python": "3.13.18"
+}
