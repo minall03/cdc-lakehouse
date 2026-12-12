@@ -7,3 +7,4 @@ data/flights_source.csv
 __pycache__/
 *.pyc
 .pytest_cache/
+data/scale/

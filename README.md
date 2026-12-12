@@ -1,6 +1,6 @@
 # CDC Lakehouse: replaying a changing database into a history table, safely
 
-![tests](https://img.shields.io/badge/tests-17%20passing-brightgreen) ![spark](https://img.shields.io/badge/PySpark-3.5-orange) ![python](https://img.shields.io/badge/python-3.11%2B-blue)
+![tests](https://img.shields.io/badge/tests-19%20passing-brightgreen) ![spark](https://img.shields.io/badge/PySpark-3.5-orange) ![python](https://img.shields.io/badge/python-3.11%2B-blue)
 
 **The problem.** A source database changes all day: rows are inserted, corrected and deleted. A change feed (CDC) carries those changes to the warehouse, but real feeds are messy. Events arrive **out of order**, some arrive **twice**, and an **old update can land after a newer one**. A naive pipeline then shows wrong numbers, double counts, or loses a delete. After a crash it is also unclear what state the table is in.
 
@@ -39,7 +39,7 @@ flowchart LR
 ```
 pip install -r requirements.txt        # needs Java 17+
 python fetch_data.py                   # downloads the real flights table (32 MB)
-python -m pytest -q                    # 17 tests, about 1 min
+python -m pytest -q                    # 19 tests, about 1 to 2 min
 python run_demo.py                     # full-size run, about 1.5 min
 ```
 `tests/test_cdc.py` checks the pipeline end to end: final state equals source; the generator really produces duplicates and stale events; replay is a no-op; crash then re-run is correct; time travel equals log replay; deleted rows leave the current view but stay in history; old versions stay readable. `tests/test_failures.py` covers the cases in the next section.
